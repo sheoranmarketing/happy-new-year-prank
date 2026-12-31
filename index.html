@@ -1,11 +1,10 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year</title>
+<title>Happy New Year ❤️</title>
 
 <style>
 * {
@@ -14,7 +13,7 @@
 
 body {
   margin: 0;
-  background: #09050b;
+  background: #080008;
   color: white;
   font-family: Arial, sans-serif;
   overflow: hidden;
@@ -22,150 +21,120 @@ body {
 
 .screen {
   display: none;
-  width: 100%;
-  height: 100dvh;
   min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  padding: 25px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   text-align: center;
-  padding: 22px;
+  position: relative;
 }
 
-.active {
+.screen.active {
   display: flex;
 }
 
-/* WARNING */
-
+/* WARNING SCREEN */
 #warning {
-  background: radial-gradient(circle, #47000b, #090006);
-  animation: redflash 1.3s infinite alternate;
-  touch-action: manipulation;
+  background: radial-gradient(circle, #350000, #050000 75%);
+  cursor: pointer;
 }
 
-.warning-box {
-  border: 2px solid red;
-  border-radius: 20px;
-  padding: 30px 15px;
-  width: 100%;
-  max-width: 520px;
-  box-shadow: 0 0 25px red, inset 0 0 25px #800000;
-  animation: glow .8s infinite alternate;
+.warning-text {
+  color: #ff1717;
+  font-size: clamp(30px, 8vw, 52px);
+  font-weight: 900;
+  text-shadow: 0 0 10px red, 0 0 30px red;
+  animation: blink 0.8s infinite alternate;
 }
 
-.warning-box h1 {
-  color: #ff1b35;
-  font-size: clamp(30px, 8vw, 48px);
-  text-shadow: 0 0 15px red;
+@keyframes blink {
+  from { opacity: 0.5; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1.03); }
 }
 
-.warning-icon {
-  font-size: 65px;
-  animation: shake .4s infinite;
-}
-
-@keyframes glow {
-  to {
-    box-shadow: 0 0 55px red, 0 0 90px #ff001e;
-  }
-}
-
-@keyframes redflash {
-  to { filter: brightness(1.5); }
-}
-
-@keyframes shake {
-  25% { transform: rotate(-5deg); }
-  75% { transform: rotate(5deg); }
-}
-
-/* MESSAGE */
-
+/* MESSAGE SCREEN */
 #message {
-  background: linear-gradient(145deg,#170817,#35112e);
+  background: radial-gradient(circle, #350b22, #080008);
 }
 
-.message {
-  font-size: clamp(20px, 5vw, 28px);
+.message-text {
+  font-size: 23px;
   line-height: 1.7;
-  color: #ffe3f1;
+  color: #ffd4e8;
+  text-shadow: 0 0 12px #ff1680;
 }
 
 button {
-  margin-top: 28px;
-  padding: 15px 45px;
+  margin-top: 30px;
+  padding: 14px 42px;
   border: none;
-  border-radius: 15px;
-  background: linear-gradient(90deg,#ed3998,#a72be0);
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff176f, #ff4caa);
   color: white;
-  font-size: 21px;
+  font-size: 19px;
   font-weight: bold;
-  box-shadow: 0 0 25px #ed3998;
+  box-shadow: 0 0 20px #ff1680;
+  cursor: pointer;
 }
 
-/* PHOTOS */
-
+/* PHOTO SCREEN */
 #photos {
-  background: radial-gradient(circle,#35102d,#09050b);
-  touch-action: manipulation;
+  background: #080008;
+  cursor: pointer;
 }
 
 .photo {
-  display: none;
-  max-width: 94%;
-  max-height: 78vh;
+  position: absolute;
+  width: 90%;
+  height: 76%;
   object-fit: contain;
-  border-radius: 18px;
-  box-shadow: 0 0 30px #ff69b4;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
 }
 
 .photo.show {
-  display: block;
-  animation: fade .6s;
-}
-
-@keyframes fade {
-  from { opacity: 0; transform: scale(.96); }
-  to { opacity: 1; transform: scale(1); }
+  opacity: 1;
 }
 
 /* FINAL NOTE */
-
-#note {
-  background: radial-gradient(circle,#3a1235,#08050d);
+#noteScreen {
+  background: radial-gradient(circle, #40102d, #090008);
   overflow-y: auto;
-  justify-content: flex-start;
-  padding-top: 45px;
 }
 
-.note-title {
-  color: #ff9bd5;
-  font-size: 32px;
-  text-shadow: 0 0 20px #ff4ca8;
-  margin-bottom: 25px;
-}
-
-#typed {
-  text-align: left;
-  font-size: 20px;
-  line-height: 1.8;
+.note {
+  font-size: 19px;
+  line-height: 1.9;
+  color: #ffe1ef;
+  text-shadow: 0 0 10px #ff1680;
   white-space: pre-wrap;
-  color: #fff0f8;
-  padding-bottom: 45px;
+  max-width: 650px;
+  padding: 15px;
+  position: relative;
+  z-index: 2;
 }
 
 .heart {
   position: fixed;
   bottom: -30px;
-  color: #ff78c0;
-  animation: float 5s linear forwards;
+  font-size: 22px;
+  animation: floatUp 5s linear forwards;
   pointer-events: none;
+  z-index: 1;
 }
 
-@keyframes float {
-  to {
-    transform: translateY(-110vh);
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
     opacity: 0;
   }
 }
@@ -174,32 +143,20 @@ button {
 
 <body>
 
-<!-- WARNING SCREEN -->
-
+<!-- WARNING -->
 <section id="warning" class="screen active">
-  <div class="warning-box">
-    <div class="warning-icon">⚠️</div>
-    <h1>YOUR PHONE<br>HAS BEEN HACKED</h1>
-  </div>
+  <div class="warning-text">YOUR PHONE<br>HAS BEEN HACKED</div>
 </section>
 
-<!-- FIRST MESSAGE -->
-
+<!-- MESSAGE -->
 <section id="message" class="screen">
-  <div style="font-size:55px">😸💗</div>
-
-  <div class="message">
-    kyaa yrr ladduuu aap too drr gyee ,
-    aapko lgtaa h kyaa m aapka phone hackk
-    kruu gaa 😸😸😘😘😘😘😘 you are my
-    betuuuuu 😘😘😘😘🫀
+  <div class="message-text">
+    kyaa yrr ladduuu aap too drr gyee , aapko lgtaa h kyaa m aapka phone hackk kruu gaa 😸😸😘😘😘😘😘 you are my betuuuuu 😘😘😘😘🫀
   </div>
-
-  <button onclick="showPhotos()">NEXT ➜</button>
+  <button onclick="showPhotos()">NEXT ❤️</button>
 </section>
 
-<!-- PHOTO SLIDESHOW -->
-
+<!-- PHOTOS -->
 <section id="photos" class="screen">
   <img src="photo1.jpg" id="photo1" class="photo show">
   <img src="photo2.jpg" id="photo2" class="photo">
@@ -211,24 +168,16 @@ button {
   <img src="photo8.jpg" id="photo8" class="photo">
 </section>
 
-  <div style="margin-top:20px;color:#ff9bd5">
-    ❤️ Special Memories ❤️
-  </div>
-</section>
-
 <!-- FINAL NOTE -->
-
-<section id="note" class="screen">
-  <div class="note-title">HAPPY NEW YEAR ❤️</div>
-  <div id="typed"></div>
+<section id="noteScreen" class="screen">
+  <div id="typedNote" class="note"></div>
 </section>
 
 <script>
-
 const warning = document.getElementById("warning");
 const message = document.getElementById("message");
 const photos = document.getElementById("photos");
-const noteScreen = document.getElementById("note");
+const noteScreen = document.getElementById("noteScreen");
 
 function showScreen(screen) {
   document.querySelectorAll(".screen").forEach(s => {
@@ -237,14 +186,13 @@ function showScreen(screen) {
   screen.classList.add("active");
 }
 
-/* DOUBLE TAP WARNING */
-
+/* DOUBLE TAP TO CONTINUE */
 let lastTap = 0;
 
 warning.addEventListener("pointerup", function() {
   const now = Date.now();
 
-  if (now - lastTap < 400) {
+  if (now - lastTap < 450) {
     showScreen(message);
   }
 
@@ -252,88 +200,90 @@ warning.addEventListener("pointerup", function() {
 });
 
 /* PHOTO SLIDESHOW */
-
 let photoInterval;
-let currentPhoto = 1;
+let currentPhoto = 0;
 
 function showPhotos() {
   showScreen(photos);
 
-  currentPhoto = 1;
+  const allPhotos = [];
 
-  const p1 = document.getElementById("photo1");
-  const p2 = document.getElementById("photo2");
+  for (let i = 1; i <= 8; i++) {
+    const photo = document.getElementById("photo" + i);
+    if (photo) allPhotos.push(photo);
+  }
 
-  p1.classList.add("show");
-  p2.classList.remove("show");
+  currentPhoto = 0;
+
+  allPhotos.forEach(photo => photo.classList.remove("show"));
+
+  if (allPhotos.length === 0) return;
+
+  allPhotos[currentPhoto].classList.add("show");
 
   clearInterval(photoInterval);
 
   photoInterval = setInterval(() => {
-    currentPhoto = currentPhoto === 1 ? 2 : 1;
+    allPhotos[currentPhoto].classList.remove("show");
 
-    p1.classList.toggle("show", currentPhoto === 1);
-    p2.classList.toggle("show", currentPhoto === 2);
+    currentPhoto = (currentPhoto + 1) % allPhotos.length;
 
+    allPhotos[currentPhoto].classList.add("show");
   }, 2000);
 }
 
-/* TAP TO OPEN FINAL NOTE */
-
-let photoTap = 0;
+/* TAP PHOTO TO OPEN FINAL NOTE */
+let photoTap = false;
 
 photos.addEventListener("pointerup", function() {
-  photoTap++;
+  if (photoTap) return;
 
-  if (photoTap >= 1) {
-    clearInterval(photoInterval);
-    showScreen(noteScreen);
-    typeNote();
-  }
+  photoTap = true;
+  clearInterval(photoInterval);
+  showScreen(noteScreen);
+  typeNote();
 });
 
-/* PERSONAL NOTE */
+/* TYPING FINAL NOTE */
+const finalText = `HAPPY NEW YEAR MERII PYARII GUDIYA RANI 😘 , AAPKAA YEE NAYA SAAL BHOTT HI AACHAA JAAEE , M DUAA KRTAA HU KII IS SAAL KE SATTH SATTH AANE WALLE AGLE HR SAAL HMM SATTH ME RHEE , ORR YEE RONNA CHODD DIYEE IS SAAL MM NHIII KUTT DUNGAAA 🫣🙈 , YOU ARE MY DARLING, SWEETHEART, BABYYY , LADDUU , JANNUU , JANN , EAVERTING, YOU ARE MY WORLD 🌎🙈🧿 , ISS SAAL KHUSS RHNAA H SMILEE KRTEE HUEE ORR LADAII THODII KMM 🙈🙈😸😸 , HAPPY NEW YEAR MERII PYARII JANEMAN 😚😚😘😘`;
 
-const noteText = `HAPPY NEW YEAR MERII PYARII GUDIYA RANI 😘 , AAPKAA YEE NAYA SAAL BHOTT HI AACHAA JAAEE , M DUAA KRTAA HU KII IS SAAL KE SATTH SATTH AANE WALLE AGLE HR SAAL HMM SATTH ME RHEE , ORR YEE RONNA CHODD DIYEE IS SAAL MM NHIII KUTT DUNGAAA 🫣🙈 , YOU ARE MY DARLING, SWEETHEART, BABYYY , LADDUU , JANNUU , JANN , EAVERTING, YOU ARE MY WORLD 🌎🙈🧿 , ISS SAAL KHUSS RHNAA H SMILEE KRTEE HUEE ORR LADAII THODII KMM 🙈🙈😸😸 , HAPPY NEW YEAR MERII PYARII JANEMAN 😚😚😘😘`;
-
-let started = false;
+let typingStarted = false;
 
 function typeNote() {
-  if (started) return;
-  started = true;
+  if (typingStarted) return;
+  typingStarted = true;
 
-  let i = 0;
-  const box = document.getElementById("typed");
+  const output = document.getElementById("typedNote");
+  let index = 0;
 
-  function write() {
-    if (i < noteText.length) {
-      box.textContent += noteText[i];
-      i++;
-
-      noteScreen.scrollTop = noteScreen.scrollHeight;
-      setTimeout(write, 38);
+  function type() {
+    if (index < finalText.length) {
+      output.textContent += finalText.charAt(index);
+      index++;
+      setTimeout(type, 65);
     }
   }
 
-  write();
+  type();
+  startHearts();
 }
 
 /* FLOATING HEARTS */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = ["❤️", "💗", "💕", "🫀", "💖"][
+      Math.floor(Math.random() * 5)
+    ];
 
-setInterval(() => {
-  const heart = document.createElement("div");
+    heart.style.left = Math.random() * 100 + "vw";
 
-  heart.className = "heart";
-  heart.textContent = "♥";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = "22px";
+    document.body.appendChild(heart);
 
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 5000);
-
-}, 650);
-
+    setTimeout(() => heart.remove(), 5000);
+  }, 450);
+}
 </script>
 
 </body>
