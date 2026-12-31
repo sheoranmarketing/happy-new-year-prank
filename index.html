@@ -4,287 +4,353 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09000d">
 <title>Happy New Year ❤️</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#09000d;color:white;
+ font-family:Arial,sans-serif;overflow:hidden;
+}
+.screen{
+ display:none;position:fixed;inset:0;
+ width:100%;height:100%;height:100dvh;
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ padding:24px;overflow:hidden;
+}
+.screen.active{display:flex}
+button{
+ border:0;border-radius:35px;padding:15px 42px;
+ color:white;font-size:18px;font-weight:bold;
+ background:linear-gradient(45deg,#ff176f,#ff68b5);
+ box-shadow:0 0 25px #ff1680;
+ cursor:pointer;margin-top:28px;
 }
 
-body {
-  margin: 0;
-  background: #080008;
-  color: white;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
+/* WARNING */
+#warning{
+ background:radial-gradient(circle,#400000,#090000 75%);
+ cursor:pointer;
+}
+.warning-logo{
+ width:120px;height:120px;
+ filter:drop-shadow(0 0 20px red);
+ animation:warningPulse 1s infinite alternate;
+}
+.warning-title{
+ color:#ff2525;font-size:clamp(29px,8vw,48px);
+ font-weight:900;margin-top:25px;
+ text-shadow:0 0 12px red,0 0 35px red;
+ animation:blink .8s infinite alternate;
+}
+.warning-sub{
+ color:#ff9b9b;font-size:12px;
+ letter-spacing:4px;margin-top:20px;
+}
+@keyframes warningPulse{
+ from{transform:scale(.92);opacity:.65}
+ to{transform:scale(1.08);opacity:1}
+}
+@keyframes blink{to{opacity:.5}}
+
+/* MESSAGE */
+#message{
+ background:radial-gradient(circle,#45112e,#09000d);
+}
+.message-text{
+ font-size:clamp(20px,5vw,27px);
+ line-height:1.7;color:#ffe0ed;
+ text-shadow:0 0 15px #ff1680;
 }
 
-.screen {
-  display: none;
-  min-height: 100vh;
-  min-height: 100dvh;
-  width: 100%;
-  padding: 25px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  position: relative;
+/* PHOTOS */
+#photos{
+ background:#050008;cursor:pointer;
+}
+.photo{
+ position:absolute;
+ width:100%;height:100%;
+ object-fit:contain;
+ padding:15px;
+ opacity:0;
+ transition:opacity 1.2s ease-in-out;
+}
+.photo.show{opacity:1}
+.photo-hint{
+ position:absolute;bottom:20px;
+ color:#ffc2df;font-size:13px;
+ text-shadow:0 0 10px #ff1680;
+ z-index:10;
 }
 
-.screen.active {
-  display: flex;
+/* FINAL */
+#final{
+ background:radial-gradient(circle at center,#40102d,#09000d);
+ overflow-y:auto;
 }
-
-/* WARNING SCREEN */
-#warning {
-  background: radial-gradient(circle, #350000, #050000 75%);
-  cursor: pointer;
+#fireworks{
+ position:fixed;inset:0;
+ width:100%;height:100%;
+ pointer-events:none;z-index:1;
 }
-
-.warning-text {
-  color: #ff1717;
-  font-size: clamp(30px, 8vw, 52px);
-  font-weight: 900;
-  text-shadow: 0 0 10px red, 0 0 30px red;
-  animation: blink 0.8s infinite alternate;
+.final-heading{
+ position:relative;z-index:2;
+ font-size:clamp(25px,7vw,38px);
+ color:#ffb8dc;
+ text-shadow:0 0 18px #ff1680;
+ margin-bottom:12px;
 }
-
-@keyframes blink {
-  from { opacity: 0.5; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1.03); }
+.note{
+ position:relative;z-index:2;
+ max-width:650px;width:100%;
+ font-size:18px;line-height:1.9;
+ color:#ffe4f0;padding:12px;
+ text-shadow:0 0 9px #ff1680;
+ white-space:pre-wrap;
 }
-
-/* MESSAGE SCREEN */
-#message {
-  background: radial-gradient(circle, #350b22, #080008);
+.heart{
+ position:fixed;bottom:-35px;
+ font-size:23px;z-index:3;
+ pointer-events:none;
+ animation:heartFloat 5s linear forwards;
 }
-
-.message-text {
-  font-size: 23px;
-  line-height: 1.7;
-  color: #ffd4e8;
-  text-shadow: 0 0 12px #ff1680;
-}
-
-button {
-  margin-top: 30px;
-  padding: 14px 42px;
-  border: none;
-  border-radius: 30px;
-  background: linear-gradient(45deg, #ff176f, #ff4caa);
-  color: white;
-  font-size: 19px;
-  font-weight: bold;
-  box-shadow: 0 0 20px #ff1680;
-  cursor: pointer;
-}
-
-/* PHOTO SCREEN */
-#photos {
-  background: #080008;
-  cursor: pointer;
-}
-
-.photo {
-  position: absolute;
-  width: 90%;
-  height: 76%;
-  object-fit: contain;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-  pointer-events: none;
-}
-
-.photo.show {
-  opacity: 1;
-}
-
-/* FINAL NOTE */
-#noteScreen {
-  background: radial-gradient(circle, #40102d, #090008);
-  overflow-y: auto;
-}
-
-.note {
-  font-size: 19px;
-  line-height: 1.9;
-  color: #ffe1ef;
-  text-shadow: 0 0 10px #ff1680;
-  white-space: pre-wrap;
-  max-width: 650px;
-  padding: 15px;
-  position: relative;
-  z-index: 2;
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  font-size: 22px;
-  animation: floatUp 5s linear forwards;
-  pointer-events: none;
-  z-index: 1;
-}
-
-@keyframes floatUp {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-  20% { opacity: 1; }
-  100% {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+@keyframes heartFloat{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 20%{opacity:1}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 </style>
 </head>
 
 <body>
 
-<!-- WARNING -->
+<!-- OPENING WARNING -->
 <section id="warning" class="screen active">
-  <div class="warning-text">YOUR PHONE<br>HAS BEEN HACKED</div>
+ <svg class="warning-logo" viewBox="0 0 100 100">
+  <path d="M50 5 L95 88 H5 Z" fill="none"
+   stroke="#ff2222" stroke-width="6"
+   stroke-linejoin="round"/>
+  <path d="M50 30 V59 M50 72 V74"
+   stroke="#ff2222" stroke-width="8"
+   stroke-linecap="round"/>
+ </svg>
+ <div class="warning-title">
+  YOUR PHONE<br>HAS BEEN HACKED
+ </div>
+ <div class="warning-sub">SYSTEM ALERT</div>
 </section>
 
 <!-- MESSAGE -->
 <section id="message" class="screen">
-  <div class="message-text">
-    kyaa yrr ladduuu aap too drr gyee , aapko lgtaa h kyaa m aapka phone hackk kruu gaa 😸😸😘😘😘😘😘 you are my betuuuuu 😘😘😘😘🫀
-  </div>
-  <button onclick="showPhotos()">NEXT ❤️</button>
+ <div class="message-text">
+ kyaa yrr ladduuu aap too drr gyee , aapko lgtaa h kyaa m aapka phone hackk kruu gaa 😸😸😘😘😘😘😘 you are my betuuuuu 😘😘😘😘🫀
+ </div>
+ <button id="nextButton">NEXT ❤️</button>
 </section>
 
-<!-- PHOTOS -->
+<!-- SLIDESHOW -->
 <section id="photos" class="screen">
-  <img src="photo1.jpg" id="photo1" class="photo show">
-  <img src="photo2.jpg" id="photo2" class="photo">
-  <img src="photo3.jpg" id="photo3" class="photo">
-  <img src="photo4.jpg" id="photo4" class="photo">
-  <img src="photo5.jpg" id="photo5" class="photo">
-  <img src="photo6.jpg" id="photo6" class="photo">
-  <img src="photo7.jpg" id="photo7" class="photo">
-  <img src="photo8.jpg" id="photo8" class="photo">
+ <img src="photo1.jpg" class="photo show" alt="Photo 1">
+ <img src="photo2.jpg" class="photo" alt="Photo 2">
+ <img src="photo3.jpg" class="photo" alt="Photo 3">
+ <img src="photo4.jpg" class="photo" alt="Photo 4">
+ <img src="photo5.jpg" class="photo" alt="Photo 5">
+ <img src="photo6.jpg" class="photo" alt="Photo 6">
+ <img src="photo7.jpg" class="photo" alt="Photo 7">
+ <img src="photo8.jpg" class="photo" alt="Photo 8">
+ <div class="photo-hint">❤️</div>
 </section>
 
-<!-- FINAL NOTE -->
-<section id="noteScreen" class="screen">
-  <div id="typedNote" class="note"></div>
+<!-- FINAL NEW YEAR -->
+<section id="final" class="screen">
+ <canvas id="fireworks"></canvas>
+ <div class="final-heading">HAPPY NEW YEAR 🎆</div>
+ <div id="typedNote" class="note"></div>
 </section>
 
 <script>
 const warning = document.getElementById("warning");
 const message = document.getElementById("message");
-const photos = document.getElementById("photos");
-const noteScreen = document.getElementById("noteScreen");
+const photosScreen = document.getElementById("photos");
+const finalScreen = document.getElementById("final");
 
-function showScreen(screen) {
-  document.querySelectorAll(".screen").forEach(s => {
-    s.classList.remove("active");
-  });
-  screen.classList.add("active");
+function showScreen(screen){
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+ screen.classList.add("active");
 }
 
-/* DOUBLE TAP TO CONTINUE */
-let lastTap = 0;
-
-warning.addEventListener("pointerup", function() {
-  const now = Date.now();
-
-  if (now - lastTap < 450) {
-    showScreen(message);
-  }
-
-  lastTap = now;
+/* DOUBLE TAP */
+let lastTap=0;
+warning.addEventListener("pointerup",()=>{
+ const now=Date.now();
+ if(now-lastTap<450) showScreen(message);
+ lastTap=now;
 });
 
-/* PHOTO SLIDESHOW */
-let photoInterval;
-let currentPhoto = 0;
+/* SLIDESHOW */
+const allPhotos=[...document.querySelectorAll("#photos .photo")];
+let current=0;
+let photoInterval=null;
+let validPhotos=[];
+let moving=false;
 
-function showPhotos() {
-  showScreen(photos);
-
-  const allPhotos = [];
-
-  for (let i = 1; i <= 8; i++) {
-    const photo = document.getElementById("photo" + i);
-    if (photo) allPhotos.push(photo);
-  }
-
-  currentPhoto = 0;
-
-  allPhotos.forEach(photo => photo.classList.remove("show"));
-
-  if (allPhotos.length === 0) return;
-
-  allPhotos[currentPhoto].classList.add("show");
-
-  clearInterval(photoInterval);
-
-  photoInterval = setInterval(() => {
-    allPhotos[currentPhoto].classList.remove("show");
-
-    currentPhoto = (currentPhoto + 1) % allPhotos.length;
-
-    allPhotos[currentPhoto].classList.add("show");
-  }, 2000);
+async function loadPhotos(){
+ const results=await Promise.all(allPhotos.map(async img=>{
+  try{
+   if(!img.complete){
+    await new Promise((resolve,reject)=>{
+     img.onload=resolve;
+     img.onerror=reject;
+    });
+   }
+   if(img.naturalWidth>0){
+    if(img.decode) await img.decode().catch(()=>{});
+    return img;
+   }
+  }catch(e){}
+  return null;
+ }));
+ validPhotos=results.filter(Boolean);
+ return validPhotos.length;
 }
 
-/* TAP PHOTO TO OPEN FINAL NOTE */
-let photoTap = false;
+async function showPhotos(){
+ showScreen(photosScreen);
+ moving=false;
+ clearInterval(photoInterval);
 
-photos.addEventListener("pointerup", function() {
-  if (photoTap) return;
+ const count=await loadPhotos();
 
-  photoTap = true;
-  clearInterval(photoInterval);
-  showScreen(noteScreen);
-  typeNote();
+ if(count===0){
+  document.querySelector(".photo-hint").textContent=
+   "Photos could not load. Please check image filenames.";
+  return;
+ }
+
+ current=0;
+ allPhotos.forEach(p=>p.classList.remove("show"));
+ validPhotos[current].classList.add("show");
+
+ photoInterval=setInterval(()=>{
+  validPhotos[current].classList.remove("show");
+  current=(current+1)%validPhotos.length;
+  validPhotos[current].classList.add("show");
+ },2500);
+}
+
+/* TAP TO FINAL */
+photosScreen.addEventListener("pointerup",()=>{
+ if(moving)return;
+ moving=true;
+ clearInterval(photoInterval);
+ showFinal();
 });
 
-/* TYPING FINAL NOTE */
-const finalText = `HAPPY NEW YEAR MERII PYARII GUDIYA RANI 😘 , AAPKAA YEE NAYA SAAL BHOTT HI AACHAA JAAEE , M DUAA KRTAA HU KII IS SAAL KE SATTH SATTH AANE WALLE AGLE HR SAAL HMM SATTH ME RHEE , ORR YEE RONNA CHODD DIYEE IS SAAL MM NHIII KUTT DUNGAAA 🫣🙈 , YOU ARE MY DARLING, SWEETHEART, BABYYY , LADDUU , JANNUU , JANN , EAVERTING, YOU ARE MY WORLD 🌎🙈🧿 , ISS SAAL KHUSS RHNAA H SMILEE KRTEE HUEE ORR LADAII THODII KMM 🙈🙈😸😸 , HAPPY NEW YEAR MERII PYARII JANEMAN 😚😚😘😘`;
+document.getElementById("nextButton")
+ .addEventListener("click",showPhotos);
 
-let typingStarted = false;
+/* FINAL MESSAGE */
+const finalText=`HAPPY NEW YEAR MERII PYARII GUDIYA RANI 😘 , AAPKAA YEE NAYA SAAL BHOTT HI AACHAA JAAEE , M DUAA KRTAA HU KII IS SAAL KE SATTH SATTH AANE WALLE AGLE HR SAAL HMM SATTH ME RHEE , ORR YEE RONNA CHODD DIYEE IS SAAL MM NHIII KUTT DUNGAAA 🫣🙈 , YOU ARE MY DARLING, SWEETHEART, BABYYY , LADDUU , JANNUU , JANN , EAVERTING, YOU ARE MY WORLD 🌎🙈🧿 , ISS SAAL KHUSS RHNAA H SMILEE KRTEE HUEE ORR LADAII THODII KMM 🙈🙈😸😸 , HAPPY NEW YEAR MERII PYARII JANEMAN 😚😚😘😘`;
 
-function typeNote() {
-  if (typingStarted) return;
-  typingStarted = true;
+let started=false;
 
-  const output = document.getElementById("typedNote");
-  let index = 0;
-
-  function type() {
-    if (index < finalText.length) {
-      output.textContent += finalText.charAt(index);
-      index++;
-      setTimeout(type, 65);
-    }
-  }
-
-  type();
+function showFinal(){
+ showScreen(finalScreen);
+ if(!started){
+  started=true;
+  typeMessage();
+  startFireworks();
   startHearts();
+ }
 }
 
-/* FLOATING HEARTS */
-function startHearts() {
-  setInterval(() => {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.textContent = ["❤️", "💗", "💕", "🫀", "💖"][
-      Math.floor(Math.random() * 5)
-    ];
+function typeMessage(){
+ const output=document.getElementById("typedNote");
+ let i=0;
+ function type(){
+  if(i<finalText.length){
+   output.textContent+=finalText.charAt(i);
+   i++;
+   finalScreen.scrollTop=finalScreen.scrollHeight;
+   setTimeout(type,55);
+  }
+ }
+ type();
+}
 
-    heart.style.left = Math.random() * 100 + "vw";
+/* HEARTS */
+function startHearts(){
+ setInterval(()=>{
+  if(!finalScreen.classList.contains("active"))return;
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent=["❤️","💗","💕","💖","🫀"][
+   Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*95+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+ },450);
+}
 
-    document.body.appendChild(heart);
+/* FIREWORKS */
+function startFireworks(){
+ const canvas=document.getElementById("fireworks");
+ const ctx=canvas.getContext("2d");
+ let particles=[];
 
-    setTimeout(() => heart.remove(), 5000);
-  }, 450);
+ function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=innerWidth*dpr;
+  canvas.height=innerHeight*dpr;
+  canvas.style.width=innerWidth+"px";
+  canvas.style.height=innerHeight+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ resize();
+ window.addEventListener("resize",resize);
+
+ function burst(){
+  const x=Math.random()*innerWidth;
+  const y=Math.random()*innerHeight*.65;
+  const hue=Math.random()*360;
+  for(let i=0;i<65;i++){
+   const angle=Math.random()*Math.PI*2;
+   const speed=Math.random()*4+1;
+   particles.push({
+    x,y,
+    vx:Math.cos(angle)*speed,
+    vy:Math.sin(angle)*speed,
+    life:70,
+    hue
+   });
+  }
+ }
+
+ function animate(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+
+  particles=particles.filter(p=>p.life>0);
+
+  particles.forEach(p=>{
+   p.x+=p.vx;
+   p.y+=p.vy;
+   p.vy+=0.025;
+   p.life--;
+   ctx.beginPath();
+   ctx.arc(p.x,p.y,2,0,Math.PI*2);
+   ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.life/70})`;
+   ctx.fill();
+  });
+
+  if(Math.random()<0.055)burst();
+  requestAnimationFrame(animate);
+ }
+ animate();
 }
 </script>
-
 </body>
 </html>
