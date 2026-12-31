@@ -7,187 +7,194 @@
 <title>Happy New Year ❤️</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:#090006;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  overflow-x:hidden;
 }
 
-body {
-  background: #10000c;
-  color: white;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  text-align: center;
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:25px 15px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
 }
 
-.screen {
-  display: none;
-  min-height: 100vh;
-  width: 100%;
-  padding: 25px 16px;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+.screen.active{display:flex}
+
+h1{
+  color:#ff75b8;
+  text-shadow:0 0 15px #ff168b;
+  margin-bottom:22px;
 }
 
-.screen.active {
-  display: flex;
+p{font-size:19px;line-height:1.8;max-width:650px}
+
+button{
+  border:1px solid #ff91c9;
+  background:linear-gradient(135deg,#ff168b,#92004d);
+  color:white;
+  padding:13px 24px;
+  border-radius:30px;
+  font-size:16px;
+  margin:12px 6px;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff168b88;
 }
 
-h1 {
-  color: #ff78b9;
-  text-shadow: 0 0 15px #ff168b;
-  margin-bottom: 22px;
+/* WARNING ALERT */
+#warning{
+  background:radial-gradient(circle,#350000,#080000 75%);
 }
 
-p {
-  font-size: 19px;
-  line-height: 1.8;
-  max-width: 650px;
+.warning-box{
+  padding:35px 20px;
+  max-width:500px;
+  border:2px solid #ff1717;
+  border-radius:20px;
+  animation:redGlow 1s infinite alternate;
 }
 
-button {
-  border: 1px solid #ff91c9;
-  background: linear-gradient(135deg, #ff168b, #9b0055);
-  color: white;
-  padding: 13px 25px;
-  border-radius: 30px;
-  font-size: 16px;
-  font-weight: bold;
-  margin: 12px 6px;
-  cursor: pointer;
-  box-shadow: 0 0 15px #ff168b80;
+.warning-box h1{
+  color:#ff1616;
+  text-shadow:0 0 8px red,0 0 20px red,0 0 40px red;
+  animation:alertFlash .7s infinite alternate;
 }
 
-button:active {
-  transform: scale(.95);
+.warning-box p{
+  color:#ffb0b0;
 }
 
-#warning {
-  background: radial-gradient(circle, #49002c, #10000c 70%);
+.warning-icon{
+  font-size:55px;
+  margin:15px;
+  animation:redGlow 1s infinite alternate;
 }
 
-.warning-box {
-  border: 1px solid #ff4da6;
-  border-radius: 22px;
-  padding: 30px 20px;
-  max-width: 500px;
-  box-shadow: 0 0 30px #ff168b55;
+@keyframes redGlow{
+  from{box-shadow:0 0 8px red,0 0 20px #ff000066}
+  to{box-shadow:0 0 25px red,0 0 55px #ff0000cc}
 }
 
-#message {
-  background: radial-gradient(circle, #390021, #10000c 75%);
+@keyframes alertFlash{
+  from{opacity:.55}
+  to{opacity:1}
 }
 
-.message-box {
-  max-width: 650px;
-  padding: 25px;
-  border-radius: 22px;
-  background: #ffffff0b;
-  border: 1px solid #ff78b966;
-  box-shadow: 0 0 25px #ff168b33;
+/* MESSAGE */
+#message{
+  background:radial-gradient(circle,#390021,#10000c);
 }
 
-#slideshow {
-  background: radial-gradient(circle, #390021, #10000c 75%);
+.message-box{
+  padding:25px;
+  max-width:650px;
+  border:1px solid #ff78b966;
+  border-radius:22px;
+  background:#ffffff0b;
 }
 
-.photo-frame {
-  width: min(88vw, 390px);
-  height: min(65vh, 480px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #ff78b9;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 0 25px #ff168b88;
-  background: #1b0011;
+/* SLIDESHOW */
+#slideshow{
+  background:radial-gradient(circle,#390021,#10000c);
 }
 
-.photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  opacity: 1;
-  transition: opacity 1.2s ease;
+.photo-frame{
+  width:min(88vw,390px);
+  height:min(65vh,480px);
+  border:2px solid #ff78b9;
+  border-radius:20px;
+  overflow:hidden;
+  background:#1b0011;
+  box-shadow:0 0 25px #ff168b88;
 }
 
-.photo-frame img.fade {
-  opacity: 0;
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:1;
+  transition:opacity 1.2s ease;
 }
 
-.photo-controls {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 10px;
+.photo-frame img.fade{opacity:0}
+
+.photo-controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  margin-top:15px;
 }
 
-#photoCounter {
-  color: #ffacd5;
-  margin-top: 12px;
-  font-size: 15px;
+.photo-controls button{
+  width:48px;
+  height:48px;
+  padding:0;
+  border-radius:50%;
+  font-size:28px;
+  line-height:1;
 }
 
-#finalScreen {
-  background: radial-gradient(circle, #52002f, #10000c 75%);
-  position: relative;
-  overflow: hidden;
+#photoCounter{
+  color:#ffacd5;
+  margin-top:12px;
 }
 
-.final-message {
-  max-width: 750px;
-  font-size: 20px;
-  line-height: 2;
-  white-space: pre-wrap;
-  position: relative;
-  z-index: 2;
-  text-shadow: 0 0 12px #ff168b;
+#finalNext{display:none}
+
+/* FINAL */
+#finalScreen{
+  background:radial-gradient(circle,#52002f,#10000c);
+  position:relative;
+  overflow:hidden;
 }
 
-.heart {
-  position: fixed;
-  bottom: -40px;
-  color: #ff4da6;
-  font-size: 24px;
-  animation: floatUp 7s linear forwards;
-  pointer-events: none;
-  z-index: 1;
+#fireworksCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
 }
 
-@keyframes floatUp {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+#finalScreen h1,#typedMessage{
+  position:relative;
+  z-index:2;
 }
 
-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
+.final-message{
+  max-width:750px;
+  font-size:19px;
+  line-height:2;
+  white-space:pre-wrap;
+  text-shadow:0 0 12px #ff168b;
 }
 
-#finalScreen h1,
-#finalScreen .final-message {
-  z-index: 2;
+.heart{
+  position:fixed;
+  bottom:-40px;
+  color:#ff4da6;
+  font-size:25px;
+  animation:floatUp 7s linear forwards;
+  pointer-events:none;
+  z-index:3;
 }
 
-#finalScreen button {
-  z-index: 3;
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 
-@media(max-width: 480px) {
-  p { font-size: 17px; }
-  .final-message { font-size: 17px; }
-  button { font-size: 14px; padding: 12px 18px; }
+@media(max-width:480px){
+  p{font-size:17px}
+  .final-message{font-size:17px}
 }
 </style>
 </head>
@@ -197,101 +204,87 @@ canvas {
 <audio id="bgMusic" src="bgmusic.mp3" loop preload="auto"></audio>
 <audio id="fireworkSound" src="fireworks.mp3" preload="auto"></audio>
 
-<!-- WARNING SCREEN -->
+<!-- WARNING -->
 <section id="warning" class="screen active">
   <div class="warning-box">
-    <h1>⚠️ SECURITY ALERT ⚠️</h1>
-    <p>Your phone has been hacked! 😈</p>
-    <p style="margin-top:15px;color:#ffacd5;">
-      Double tap anywhere to continue...
-    </p>
-    <p style="font-size:35px;margin-top:20px;">👀 🔐</p>
+    <div class="warning-icon">⚠️</div>
+    <h1>YOUR PHONE HAS BEEN HACKED</h1>
+    <p style="margin-top:18px">SECURITY ALERT! 🔴</p>
+    <p style="margin-top:15px">Double tap to continue...</p>
   </div>
 </section>
 
-<!-- MESSAGE SCREEN -->
+<!-- MESSAGE -->
 <section id="message" class="screen">
   <div class="message-box">
     <h1>AREYYY 😸❤️</h1>
-    <p>
-      kyaa yrr ladduuu aap too drr gyee , aapko lgtaa h kyaa m aapka phone hackk kruu gaa 😸😸😘😘😘😘😘 you are my betuuuuu 😘😘😘😘🫀
-    </p>
+    <p>kyaa yrr ladduuu aap too drr gyee , aapko lgtaa h kyaa m aapka phone hackk kruu gaa 😸😸😘😘😘😘😘 you are my betuuuuu 😘😘😘😘🫀</p>
     <button onclick="startSlideshow()">NEXT ❤️</button>
   </div>
 </section>
 
-<!-- SLIDESHOW SCREEN -->
+<!-- PHOTOS -->
 <section id="slideshow" class="screen">
   <h1>OUR BEAUTIFUL MEMORIES ❤️</h1>
 
   <div class="photo-frame">
-    <img id="photo" src="photo1.jpg" alt="Our memory">
+    <img id="photo" src="photo1.jpg" alt="Memory">
   </div>
 
   <div id="photoCounter">Photo 1 / 8</div>
 
   <div class="photo-controls">
-    <button onclick="previousPhoto()">❮ PREVIOUS PHOTO</button>
-    <button onclick="nextPhoto()">NEXT PHOTO ❯</button>
+    <button onclick="previousPhoto()" aria-label="Previous photo">‹</button>
+    <button onclick="nextPhoto()" aria-label="Next photo">›</button>
   </div>
 
-  <p style="color:#ffacd5;font-size:14px;margin-top:8px;">
-    Photos automatically change too ❤️
+  <p style="font-size:14px;color:#ffacd5;margin-top:8px">
+    Our memories ❤️
   </p>
 
-  <button id="finalNext" onclick="showFinal()" style="display:none;">
-    NEXT ❤️
-  </button>
+  <button id="finalNext" onclick="showFinal()">NEXT ❤️</button>
 </section>
 
-<!-- FINAL SCREEN -->
+<!-- FINAL -->
 <section id="finalScreen" class="screen">
   <canvas id="fireworksCanvas"></canvas>
-
   <h1>🎆 HAPPY NEW YEAR 🎆</h1>
   <div id="typedMessage" class="final-message"></div>
 </section>
 
 <script>
-const bgMusic = document.getElementById("bgMusic");
-const fireworkSound = document.getElementById("fireworkSound");
+const bgMusic=document.getElementById("bgMusic");
+const fireworkSound=document.getElementById("fireworkSound");
 
-let musicStarted = false;
+let musicStarted=false;
 
-function startMusic() {
-  if (musicStarted) return;
-  musicStarted = true;
-
-  bgMusic.volume = 0.35;
-  bgMusic.play().catch(() => {
-    musicStarted = false;
-  });
+function startMusic(){
+  if(musicStarted)return;
+  bgMusic.volume=0.35;
+  bgMusic.play().then(()=>{
+    musicStarted=true;
+  }).catch(()=>{});
 }
 
-document.addEventListener("pointerdown", startMusic, { once: true });
-
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
-  });
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
 
-// DOUBLE TAP WARNING SCREEN
-let lastTap = 0;
+let lastTap=0;
 
-document.getElementById("warning").addEventListener("click", () => {
-  const now = Date.now();
+document.getElementById("warning").addEventListener("click",()=>{
+  startMusic();
 
-  if (now - lastTap < 600) {
+  const now=Date.now();
+  if(now-lastTap<600){
     showScreen("message");
   }
-
-  lastTap = now;
+  lastTap=now;
 });
 
-// PHOTO SLIDESHOW
-const photoImages = [
+/* PHOTOS */
+const photoImages=[
   "photo1.jpg",
   "photo2.jpg",
   "photo3.jpg",
@@ -302,187 +295,175 @@ const photoImages = [
   "file_00000000acc081fab4b14328214e4839.png"
 ];
 
-let currentPhoto = 0;
-let slideshowTimer = null;
-let slideshowStarted = false;
+let currentPhoto=0;
+let slideshowStarted=false;
+let photoChanging=false;
+const seenPhotos=new Set();
 
-const photoElement = document.getElementById("photo");
-const photoCounter = document.getElementById("photoCounter");
-const finalNext = document.getElementById("finalNext");
+const photo=document.getElementById("photo");
+const counter=document.getElementById("photoCounter");
+const finalNext=document.getElementById("finalNext");
 
-const seenPhotos = new Set();
+function displayPhoto(index){
+  if(photoChanging)return;
+  photoChanging=true;
 
-function displayPhoto(index) {
-  currentPhoto = (index + photoImages.length) % photoImages.length;
+  currentPhoto=(index+photoImages.length)%photoImages.length;
+  photo.classList.add("fade");
 
-  photoElement.classList.add("fade");
+  setTimeout(()=>{
+    photo.src=photoImages[currentPhoto];
 
-  setTimeout(() => {
-    photoElement.src = photoImages[currentPhoto];
-
-    photoElement.onload = () => {
-      photoElement.classList.remove("fade");
+    photo.onload=()=>{
+      photo.classList.remove("fade");
+      photoChanging=false;
     };
 
-    photoElement.onerror = () => {
-      photoElement.classList.remove("fade");
-      console.error("Photo load nahi hui:", photoImages[currentPhoto]);
+    photo.onerror=()=>{
+      photo.classList.remove("fade");
+      photoChanging=false;
+      console.error("Photo load error:",photoImages[currentPhoto]);
     };
 
-    photoCounter.textContent =
-      "Photo " + (currentPhoto + 1) + " / " + photoImages.length;
-
+    counter.textContent=`Photo ${currentPhoto+1} / ${photoImages.length}`;
     seenPhotos.add(currentPhoto);
 
-    if (seenPhotos.size === photoImages.length) {
-      finalNext.style.display = "inline-block";
+    if(seenPhotos.size===photoImages.length){
+      finalNext.style.display="inline-block";
     }
-  }, 1200);
+  },1200);
 }
 
-function nextPhoto() {
-  displayPhoto(currentPhoto + 1);
+function nextPhoto(){
+  displayPhoto(currentPhoto+1);
 }
 
-function previousPhoto() {
-  displayPhoto(currentPhoto - 1);
+function previousPhoto(){
+  displayPhoto(currentPhoto-1);
 }
 
-function startSlideshow() {
+function startSlideshow(){
   showScreen("slideshow");
-
-  if (slideshowStarted) return;
-  slideshowStarted = true;
+  if(slideshowStarted)return;
+  slideshowStarted=true;
 
   displayPhoto(0);
 
-  // Automatic slideshow continues even after final NEXT appears.
-  slideshowTimer = setInterval(() => {
-    nextPhoto();
-  }, 2500);
+  setInterval(()=>{
+    if(!photoChanging)nextPhoto();
+  },2500);
 }
 
-// FINAL SCREEN
-const finalMessage =
+/* FINAL MESSAGE */
+const finalMessage=
 "HAPPY NEW YEAR MERII PYARII GUDIYA RANI 😘 , AAPKAA YEE NAYA SAAL BHOTT HI AACHAA JAAEE , M DUAA KRTAA HU KII IS SAAL KE SATTH SATTH AANE WALLE AGLE HR SAAL HMM SATTH ME RHEE , ORR YEE RONNA CHODD DIYEE IS SAAL MM NHIII KUTT DUNGAAA 🫣🙈 , YOU ARE MY DARLING, SWEETHEART, BABYYY , LADDUU , JANNUU , JANN , EAVERTING, YOU ARE MY WORLD 🌎🙈🧿 , ISS SAAL KHUSS RHNAA H SMILEE KRTEE HUEE ORR LADAII THODII KMM 🙈🙈😸😸 , HAPPY NEW YEAR MERII PYARII JANEMAN 😚😚😘😘";
 
-function showFinal() {
+let typingStarted=false;
+
+function showFinal(){
   showScreen("finalScreen");
   startTyping();
-  startFireworks();
   startHearts();
+  startFireworks();
 }
 
-let typingStarted = false;
+function startTyping(){
+  if(typingStarted)return;
+  typingStarted=true;
 
-function startTyping() {
-  if (typingStarted) return;
-  typingStarted = true;
+  let i=0;
+  const output=document.getElementById("typedMessage");
 
-  const output = document.getElementById("typedMessage");
-  let index = 0;
-
-  function typeNext() {
-    if (index < finalMessage.length) {
-      output.textContent += finalMessage.charAt(index);
-      index++;
-      setTimeout(typeNext, 55);
+  function type(){
+    if(i<finalMessage.length){
+      output.textContent+=finalMessage.charAt(i++);
+      setTimeout(type,55);
     }
   }
-
-  typeNext();
+  type();
 }
 
-// FLOATING HEARTS
-function startHearts() {
-  setInterval(() => {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.textContent = ["❤️", "💕", "💗", "💖", "🫀"][
-      Math.floor(Math.random() * 5)
-    ];
-
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (5 + Math.random() * 4) + "s";
-
+/* HEARTS */
+function startHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.textContent=["❤️","💕","💗","💖","🫀"][Math.floor(Math.random()*5)];
+    heart.style.left=Math.random()*100+"vw";
     document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 9000);
-  }, 500);
+    setTimeout(()=>heart.remove(),9000);
+  },500);
 }
 
-// FIREWORKS
-let fireworksStarted = false;
-let particles = [];
-let canvas;
-let ctx;
+/* FIREWORKS */
+let fireworksStarted=false;
+let particles=[];
+let canvas,ctx;
 
-function startFireworks() {
-  if (fireworksStarted) return;
-  fireworksStarted = true;
+function startFireworks(){
+  if(fireworksStarted)return;
+  fireworksStarted=true;
 
-  canvas = document.getElementById("fireworksCanvas");
-  ctx = canvas.getContext("2d");
+  canvas=document.getElementById("fireworksCanvas");
+  ctx=canvas.getContext("2d");
 
-  function resizeCanvas() {
-    canvas.width = window.innerWidth * devicePixelRatio;
-    canvas.height = window.innerHeight * devicePixelRatio;
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  function resize(){
+    canvas.width=innerWidth*devicePixelRatio;
+    canvas.height=innerHeight*devicePixelRatio;
+    ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
   }
 
-  resizeCanvas();
-  window.addEventListener("resize", resizeCanvas);
+  resize();
+  window.addEventListener("resize",resize);
 
-  function burst() {
-    const x = Math.random() * window.innerWidth;
-    const y = Math.random() * window.innerHeight * 0.55;
-    const hue = Math.random() * 360;
+  function burst(){
+    const x=Math.random()*innerWidth;
+    const y=Math.random()*innerHeight*.55;
+    const hue=Math.random()*360;
 
-    for (let i = 0; i < 45; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 1 + Math.random() * 4;
+    for(let i=0;i<45;i++){
+      const angle=Math.random()*Math.PI*2;
+      const speed=1+Math.random()*4;
 
       particles.push({
-        x,
-        y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        life: 70,
+        x,y,
+        vx:Math.cos(angle)*speed,
+        vy:Math.sin(angle)*speed,
+        life:70,
         hue
       });
     }
 
-    if (fireworkSound.paused) {
-      fireworkSound.currentTime = 0;
-      fireworkSound.volume = 0.35;
-      fireworkSound.play().catch(() => {});
+    if(fireworkSound.paused){
+      fireworkSound.currentTime=0;
+      fireworkSound.volume=.35;
+      fireworkSound.play().catch(()=>{});
     }
   }
 
-  function animate() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  function animate(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
 
-    particles.forEach((particle, index) => {
-      particle.x += particle.vx;
-      particle.y += particle.vy;
-      particle.vy += 0.025;
-      particle.life--;
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.vy+=.025;
+      p.life--;
 
       ctx.beginPath();
-      ctx.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(${particle.hue},100%,65%,${particle.life / 70})`;
+      ctx.arc(p.x,p.y,2,0,Math.PI*2);
+      ctx.fillStyle=`hsla(${p.hue},100%,65%,${p.life/70})`;
       ctx.fill();
 
-      if (particle.life <= 0) {
-        particles.splice(index, 1);
-      }
-    });
+      if(p.life<=0)particles.splice(i,1);
+    }
 
     requestAnimationFrame(animate);
   }
 
   burst();
-  setInterval(burst, 1100);
+  setInterval(burst,1100);
   animate();
 }
 </script>
